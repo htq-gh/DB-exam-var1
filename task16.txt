@@ -1,0 +1,22 @@
+CREATE OR REPLACE FUNCTION insert_equip_type(
+    p_equip_type_id INT,
+    p_type_name VARCHAR
+)
+RETURNS TEXT
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    INSERT INTO equip_type (equip_type_id, type_name)
+    VALUES (p_equip_type_id, p_type_name);
+    RETURN FORMAT('Запис успішно додано: id=%s, назва="%s"', p_equip_type_id, p_type_name);
+
+EXCEPTION
+    WHEN unique_violation THEN
+        RAISE WARNING 'Помилка цілісності даних: запис із первинним ключем equip_type_id=% уже існує.', p_equip_type_id;
+        RETURN FORMAT('Помилка: дублювання первинного ключа equip_type_id=%s', p_equip_type_id);
+		
+    WHEN check_violation OR not_null_violation OR foreign_key_violation THEN
+        RAISE WARNING 'Помилка порушення обмежень цілісності даних (%): %', SQLSTATE, SQLERRM;
+        RETURN FORMAT('Помилка цілісності даних (%s): %s', SQLSTATE, SQLERRM);
+END;
+$$;
