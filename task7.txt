@@ -1,0 +1,11 @@
+BEGIN;
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+UPDATE equip SET equip_name = 'Ліжко двоспальне'
+WHERE equip_id = 1;
+
+SELECT equip_id, equip_type_id, equip_name
+FROM equip WHERE equip_id = 1;
+
+--ROLLBACK;
+
