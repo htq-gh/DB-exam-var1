@@ -1,0 +1,3 @@
+ALTER TABLE equip
+    ADD CONSTRAINT chk_equip_name_no_comma_excl
+    CHECK (equip_name !~ '[,!]');
