@@ -1,0 +1,19 @@
+ALTER TABLE room
+    ADD CONSTRAINT pk_room PRIMARY KEY (room_id),
+    ADD CONSTRAINT uq_room_number UNIQUE (room_number);
+
+ALTER TABLE equip_type
+    ADD CONSTRAINT pk_equip_type PRIMARY KEY (equip_type_id),
+    ADD CONSTRAINT uq_equip_type_name UNIQUE (type_name);
+
+ALTER TABLE equip
+    ADD CONSTRAINT pk_equip PRIMARY KEY (equip_id),
+    ADD CONSTRAINT fk_equip_type FOREIGN KEY (equip_type_id)
+        REFERENCES equip_type (equip_type_id);
+
+ALTER TABLE room_equip
+    ADD CONSTRAINT pk_room_equip PRIMARY KEY (room_id, equip_id),
+    ADD CONSTRAINT fk_room_equip_room FOREIGN KEY (room_id)
+        REFERENCES room (room_id) ON DELETE CASCADE,
+    ADD CONSTRAINT fk_room_equip_equip FOREIGN KEY (equip_id)
+        REFERENCES equip (equip_id) ON DELETE CASCADE;
