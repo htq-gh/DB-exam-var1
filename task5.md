@@ -1,21 +1,15 @@
 ```mermaid
 graph TD
-    room["room"]
-    equip["equipment"]
 
-    r_num(("room_number"))
-    r_floor(("floor"))
-    r_area(("area"))
-    r_cap(("capacity"))
+    classDef operation stroke-dasharray:5 5,stroke-width:0.5px,fill:none
 
-    e_name(("name"))
-    e_type(("type"))
+    node1(("Кімната<br/>(root)")) --> node2(("Кімната-оснащення"))
+    node1 -.- com1["ідКімнати, номерКімнати, поверх, площа, місткість"]:::operation
 
-    room --> r_num
-    room --> r_floor
-    room --> r_area
-    room --> r_cap
-    room --> equip
+    node2 --> node3(("Оснащення"))
+    node2 -.- com2["ідКімнати, ідОснащення"]:::operation
 
-    equip --> e_name
-    equip --> e_type
+    node3 --> node4(("Тип"))
+    node3 -.- com3["ідОснащення, ідТипу, назва"]:::operation
+
+    node4 -.- com4["ідТипу, назва"]:::operation
