@@ -1,0 +1,25 @@
+--CREATE DATABASE exam;
+
+CREATE TABLE room (
+    room_id INT,
+    room_number VARCHAR(20),
+    floor INT,
+    area NUMERIC(6, 2),
+    capacity INT
+);
+
+CREATE TABLE equip_type (
+    equip_type_id INT,
+    type_name VARCHAR(50)
+);
+
+CREATE TABLE equip (
+    equip_id INT,
+    equip_type_id INT,
+    equip_name VARCHAR(100)
+);
+
+CREATE TABLE room_equip (
+    room_id INT,
+    equip_id INT
+);
