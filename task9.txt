@@ -1,0 +1,29 @@
+CREATE DATABASE exam;
+
+CREATE SEQUENCE s_room;
+CREATE SEQUENCE s_equip;
+CREATE SEQUENCE s_equip_type;
+
+CREATE TABLE room (
+    room_id INT DEFAULT nextval('s_room') PRIMARY KEY,
+    room_number VARCHAR(20) NOT NULL UNIQUE,
+    floor INT NOT NULL CHECK (floor > 0),
+    area NUMERIC(6, 2) NOT NULL CHECK (area > 0),
+    capacity INT NOT NULL CHECK (capacity > 0)
+);
+
+CREATE TABLE equip_type (
+    equip_type_id INT DEFAULT nextval('s_equip_type') PRIMARY KEY,
+    type_name VARCHAR(50) NOT NULL UNIQUE
+);
+
+CREATE TABLE equip (
+    equip_id INT DEFAULT nextval('s_equip') PRIMARY KEY,
+    equip_type_id INT NOT NULL REFERENCES equip_type(equip_type_id),
+    equip_name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE room_equip (
+    room_id INT NOT NULL REFERENCES room(room_id) ON DELETE CASCADE,
+    equip_id INT NOT NULL REFERENCES equip(equip_id) ON DELETE CASCADE
+);
