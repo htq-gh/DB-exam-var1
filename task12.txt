@@ -1,0 +1,5 @@
+SELECT equip_type_id, type_name FROM equip_type
+WHERE equip_type_id NOT IN (
+    SELECT equip_type_id FROM equip
+    WHERE equip_type_id IS NOT NULL
+);
